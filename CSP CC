@@ -1,0 +1,253 @@
+/* ==========================================================================
+   Kendo UI 2022.1.119 Consolidated Layout & Icon Fix (Bootstrap + Strict CSP)
+   ========================================================================== */
+
+/* 1. All Single-Line Input Pickers (DropDownList, ComboBox, DatePicker, TimePicker, NumericTextBox, MaskedTextBox) */
+.k-picker,
+.k-input,
+.k-dropdown,
+.k-combobox,
+.k-datepicker,
+.k-datetimepicker,
+.k-timepicker,
+.k-numerictextbox,
+.k-maskedtextbox,
+.k-autocomplete {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    height: 34px !important; /* Change to 38px if using Bootstrap 4/5 */
+    min-height: 34px !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+    vertical-align: middle !important;
+    background-color: #fff !important;
+    border: 1px solid #ccc !important;
+    border-radius: 4px !important;
+}
+
+/* Inner text/value container */
+.k-picker .k-input-inner,
+.k-input .k-input-inner,
+.k-dropdown .k-input-inner,
+.k-combobox .k-input-inner,
+.k-datepicker .k-input-inner,
+.k-datetimepicker .k-input-inner,
+.k-timepicker .k-input-inner,
+.k-numerictextbox .k-input-inner,
+.k-maskedtextbox .k-input-inner,
+.k-autocomplete .k-input-inner {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    width: auto !important;
+    height: 100% !important;
+    padding: 6px 12px !important;
+    margin: 0 !important;
+    min-width: 0 !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    font-size: 14px !important;
+    line-height: 1.42857143 !important;
+}
+
+/* Right-side action buttons (Dropdown arrow, Calendar, Clock, Clear button) */
+.k-picker .k-input-button,
+.k-input .k-input-button,
+.k-dropdown .k-input-button,
+.k-combobox .k-input-button,
+.k-datepicker .k-input-button,
+.k-datetimepicker .k-input-button,
+.k-timepicker .k-input-button {
+    flex: 0 0 32px !important;
+    width: 32px !important;
+    height: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: none !important;
+    border-left: 1px solid #ccc !important;
+    border-radius: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* NumericTextBox Up/Down Spinner */
+.k-numerictextbox .k-input-spinner {
+    flex: 0 0 26px !important;
+    width: 26px !important;
+    height: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    border-left: 1px solid #ccc !important;
+}
+
+.k-numerictextbox .k-input-spinner .k-spinner-increase,
+.k-numerictextbox .k-input-spinner .k-spinner-decrease {
+    flex: 1 1 50% !important;
+    width: 100% !important;
+    height: 50% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: none !important;
+}
+
+/* 2. MultiSelect Control (Auto-expands when tags wrap) */
+.k-multiselect {
+    display: inline-flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 34px !important;
+    padding: 2px 4px !important;
+    box-sizing: border-box !important;
+    border: 1px solid #ccc !important;
+    border-radius: 4px !important;
+    background-color: #fff !important;
+}
+
+.k-multiselect .k-input-values {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
+
+.k-multiselect .k-chip {
+    display: inline-flex !important;
+    align-items: center !important;
+    height: 24px !important;
+    padding: 0 6px !important;
+    font-size: 12px !important;
+}
+
+/* 3. TextArea */
+.k-textarea {
+    display: inline-flex !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 70px !important;
+    padding: 0 !important;
+    border: 1px solid #ccc !important;
+    border-radius: 4px !important;
+}
+
+.k-textarea .k-input-inner {
+    width: 100% !important;
+    padding: 6px 12px !important;
+    border: none !important;
+}
+
+/* 4. Checkboxes & Radio Buttons */
+.k-checkbox,
+.k-radio {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    min-height: 16px !important;
+    margin: 0 6px 0 0 !important;
+    vertical-align: middle !important;
+    display: inline-block !important;
+}
+
+/* 5. Buttons */
+.k-button {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 6px !important;
+    height: 34px !important;
+    padding: 6px 12px !important;
+    box-sizing: border-box !important;
+    vertical-align: middle !important;
+}
+
+/* 6. Global Icon Sizing Fix (Prevents oversized font & SVG icons everywhere) */
+.k-icon,
+.k-button-icon,
+.k-svg-icon,
+.k-i-arrow-s,
+.k-i-calendar,
+.k-i-clock,
+.k-i-close,
+.k-i-x {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    min-height: 16px !important;
+    max-width: 16px !important;
+    max-height: 16px !important;
+    font-size: 16px !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+}
+
+.k-svg-icon svg,
+.k-button svg {
+    width: 16px !important;
+    height: 16px !important;
+}
+
+/* 7. Popup Dropdown Lists & Calendar Popups */
+.k-animation-container {
+    min-width: 180px !important;
+    z-index: 10500 !important;
+}
+
+.k-popup.k-list-container {
+    width: 100% !important;
+    min-width: 180px !important;
+    box-sizing: border-box !important;
+    background: #fff !important;
+    border: 1px solid #ccc !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+}
+
+.k-list .k-list-item,
+.k-list-ul .k-item {
+    padding: 6px 12px !important;
+    min-height: 28px !important;
+    display: flex !important;
+    align-items: center !important;
+    cursor: pointer !important;
+}
+
+/* 8. Grid Header, Pager & Toolbar Icons */
+.k-grid-header .k-icon,
+.k-grid-pager .k-icon,
+.k-grid-toolbar .k-icon {
+    width: 16px !important;
+    height: 16px !important;
+    font-size: 16px !important;
+}
+
+.k-grid-pager {
+    display: flex !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+    padding: 6px 8px !important;
+}
+
+.k-grid-pager .k-pager-nav,
+.k-grid-pager .k-pager-numbers .k-link {
+    width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
