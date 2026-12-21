@@ -1,0 +1,45 @@
+I am building an ICSE Class 10 Math video studio in this Remotion project with Tailwind CSS. My enhanced narration audio is at `public/voice.mp3`.
+
+Please do the following step by step:
+
+1. **Auto-Transcription & Timestamps:**
+   - Create a Node or Python helper script `scripts/transcribe.py` (using `openai-whisper` in my local Python environment) that reads `public/voice.mp3` and outputs word-level and segment-level timestamps to `src/data/transcript.json`.
+   - Run the script now so `src/data/transcript.json` is generated with real timestamps from my `voice.mp3`.
+
+2. **Data-Driven Lesson Structure (`src/data/lesson.json`):**
+   - Create `src/data/lesson.json` storing the ICSE Class 10 GST problem so future videos only require editing this JSON file:
+     - `chapter`: "ICSE Class 10 • Commercial Math"
+     - `title`: "Goods & Services Tax (GST)"
+     - `problem`: "A retailer buys a TV from a wholesaler for ₹40,000 and marks its price 25% above CP. He sells it to a consumer at a 10% discount on MP. If GST = 18%, find: (i) Marked Price, (ii) Selling Price excl. GST, and (iii) Net GST paid by retailer."
+     - `given`: ["CP = ₹40,000", "Markup = +25%", "Discount = 10%", "GST = 18%"]
+     - `steps`:
+       1. Label: "(i) Marked Price (MP)", Equation: "₹40,000 + 25% of ₹40,000", Result: "MP = ₹50,000"
+       2. Label: "(ii) Selling Price (SP)", Equation: "₹50,000 - 10% of ₹50,000", Result: "SP = ₹45,000"
+       3. Label: "(iii) Net GST Paid", Equation: "Profit = ₹45,000 - ₹40,000 = ₹5,000  →  18% of ₹5,000", Result: "Net GST = ₹900"
+     - Match each step's `startTime` and `endTime` (in seconds) automatically to the matching spoken sentences in `src/data/transcript.json`.
+
+3. **Modern Podsplice-Style Visual Components:**
+   - Build a clean, modern ed-tech UI with a subtle dark-slate dot-grid background (`#0F172A`), crisp Indian Rupee (`₹`) typography, and smooth Remotion `spring()` animations:
+     - **Persistent Top Pinned Question Card:** Always stays visible from frame 0 to the end, with high-contrast text and subtle border so students never lose sight of the problem.
+     - **Given Chips Strip:** Compact pill badges showing the given values right below the question card.
+     - **Animated Solution Step Cards:** Reveal each step smoothly at its `startTime`. The active step glows with a bright accent border and elevated scale (`1.02`), while completed steps gently dim (`opacity: 0.55`) so focus stays on what I am currently explaining. Highlight final answers (`₹50,000`, `₹45,000`, `₹900`) in vibrant emerald/gold badges.
+     - **Dynamic Karaoke Captions:** At the bottom of the screen, render 3–5 words at a time from `transcript.json` with the currently spoken word highlighted in yellow/cyan.
+     - **Audio Track:** Include `<Audio src={staticFile('voice.mp3')} />` and set total composition duration dynamically to match the exact audio length + 1.5 seconds outro padding.
+
+4. **Dual-Format Compositions (`src/Root.tsx`):**
+   - Register two compositions using the same lesson component with responsive layout adjustments:
+     - `YouTubeLandscape` (1920x1080, 30fps) — side-by-side or wide layout optimized for desktop/YouTube.
+     - `SocialVertical` (1080x1920, 30fps) — stacked mobile-first layout with extra top/bottom safe margins (`140px` top, `220px` bottom) so Instagram Reels, YouTube Shorts, and Facebook Reels UI icons never cover the question or captions.
+
+5. Launch Remotion Studio (`npm run dev`) so I can preview both compositions in my browser.
+
+
+*****************************************************
+
+Add a script `npm run render:all` in `package.json` that renders both `YouTubeLandscape` into `out/youtube_16x9.mp4` and `SocialVertical` into `out/reel_9x16.mp4` using H.264 (`--codec=h264`) so both files upload directly to YouTube, Instagram Reels, and Facebook with zero compatibility issues. Then run `npm run render:all` to verify both exports succeed.
+****************************************************
+Create a single command `npm run build:lesson` that:
+1. Runs `python scripts/transcribe.py` on the latest `public/voice.mp3` to refresh `src/data/transcript.json`.
+2. Auto-aligns the `startTime` and `endTime` of each step in `src/data/lesson.json` based on keyword matching against `src/data/transcript.json`.
+3. Renders both `out/youtube_16x9.mp4` and `out/reel_9x16.mp4`.
+********************************************************
